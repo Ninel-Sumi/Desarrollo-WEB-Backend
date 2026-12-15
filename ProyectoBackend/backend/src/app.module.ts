@@ -22,6 +22,10 @@ import { AuthModule } from './auth/auth.module.js';
       password: process.env.DB_PASSWORD ?? '',
       autoLoadEntities: true,
       synchronize: process.env.DB_SYNCHRONIZE === 'true',
+      ssl:
+        process.env.DB_SSL === 'true'
+          ? { rejectUnauthorized: false }
+          : undefined,
     }),
     ProductosModule,
     PaquetesModule,
